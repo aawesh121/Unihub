@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Resubmit' if project else 'Submit' }} project - UniHub{% endblock %}
+{% block content %}
+<h1>{{ 'Resubmit project' if project else 'Submit a project' }}</h1>
+{% if project %}
+<p class="flash">Teacher comment: {{ project['teacher_comment'] }}</p>
+<p class="muted">Upload a file only where you want to replace the current one.</p>
+{% else %}
+<p class="muted">Upload all five items. Your project stays private until a teacher approves it.</p>
+{% endif %}
+<form method="post" enctype="multipart/form-data" class="card narrow">
+  <label>Title <input name="title" value="{{ project['title'] if project }}" required autofocus></label>
+  <label>Course <input name="course" value="{{ (project['course'] or '') if project }}"></label>
+  <label>Description <textarea name="description" rows="4">{{ (project['description'] or '') if project }}</textarea></label>
+  {% for key, label, exts, multi in kinds %}
+  <label>{{ label }} <small>({{ exts|sort|join(', ') }})</small>
+    <input type="file" name="{{ key }}" accept="{{ exts|sort|join(',') }}" {{ 'multiple' if multi }} {{ 'required' if not project }}>
+  </label>
+  {% endfor %}
+  <button class="btn" type="submit">{{ 'Resubmit for review' if project else 'Submit for review' }}</button>
+</form>
+{% endblock %}

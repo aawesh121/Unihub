@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Create account - UniHub{% endblock %}
+{% block content %}
+<h1>Create account</h1>
+<form method="post" class="card narrow">
+  <label>Full name <input name="name" required autofocus></label>
+  <label>Email <input type="email" name="email" required></label>
+  <label>Password <input type="password" name="password" minlength="6" required></label>
+  <label>I am a
+    <select name="role" id="role">
+      <option value="student">Student</option>
+      <option value="teacher">Teacher</option>
+    </select>
+  </label>
+  <label id="code-row" hidden>Teacher code <input name="teacher_code"></label>
+  <button class="btn" type="submit">Create account</button>
+</form>
+<script>
+  const role = document.getElementById('role'), row = document.getElementById('code-row');
+  role.addEventListener('change', () => { row.hidden = role.value !== 'teacher'; });
+</script>
+{% endblock %}

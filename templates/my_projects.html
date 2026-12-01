@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}My projects - UniHub{% endblock %}
+{% block content %}
+<div class="row"><h1>My projects</h1><a class="btn" href="{{ url_for('submit') }}">Submit project</a></div>
+{% if projects %}
+<div class="grid">
+  {% for p in projects %}
+  <a class="card project" href="{{ url_for('project_detail', project_id=p['id']) }}">
+    <span class="badge s-{{ p['status'] }}">{{ labels[p['status']] }}</span>
+    <h2>{{ p['title'] }}</h2>
+    <p class="muted">{{ p['course'] or 'No course' }}</p>
+    {% if p['status'] == 'corrections' %}<small>Open to read your teacher's comment.</small>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">You have not submitted anything yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ project['title'] }} - UniHub{% endblock %}
+{% block content %}
+<span class="badge s-{{ project['status'] }}">{{ labels[project['status']] }}</span>
+<h1>{{ project['title'] }}</h1>
+<p class="muted">{{ project['course'] or 'No course' }} &middot; {{ project['owner_name'] }}</p>
+<p>{{ project['description'] or 'No description.' }}</p>
+
+{% if project['teacher_comment'] and project['status'] != 'approved' %}
+<p class="flash">Teacher comment: {{ project['teacher_comment'] }}</p>
+{% endif %}
+{% if project['status'] == 'corrections' and g.user['id'] == project['owner_id'] %}
+<p><a class="btn" href="{{ url_for('resubmit', project_id=project['id']) }}">Make corrections and resubmit</a></p>
+{% endif %}
+
+<h2>Materials</h2>
+{% for key, label, exts, multi in kinds %}
+<div class="card files">
+  <h3>{{ label }}</h3>
+  {% for f in grouped[key] %}
+    {% set ext = '.' + f['stored_name'].rsplit('.', 1)[-1] %}
+    {% if key == 'screenshots' %}
+      <a href="{{ url_for('file_preview', file_id=f['id']) }}" target="_blank">
+        <img class="shot" src="{{ url_for('file_preview', file_id=f['id']) }}" alt="{{ f['original_name'] }}">
+      </a>
+    {% endif %}
+    <p>{{ f['original_name'] }}
+      {% if ext in previewable and key != 'screenshots' %}<a href="{{ url_for('file_preview', file_id=f['id']) }}" target="_blank">Preview</a>{% endif %}
+      <a href="{{ url_for('file_download', file_id=f['id']) }}">Download</a></p>
+  {% else %}
+    <p class="muted">Not uploaded.</p>
+  {% endfor %}
+</div>
+{% endfor %}
+
+{% if g.user['role'] == 'teacher' and project['status'] == 'pending' %}
+<h2>Review</h2>
+<form method="post" action="{{ url_for('review', project_id=project['id']) }}" class="card narrow">
+  <label>Comment <small>(required to reject or request corrections)</small>
+    <textarea name="comment" rows="4"></textarea></label>
+  <div class="actions">
+    <button class="btn" name="action" value="approve" type="submit">Approve</button>
+    <button class="btn ghost" name="action" value="corrections" type="submit">Request corrections</button>
+    <button class="btn danger" name="action" value="reject" type="submit">Reject</button>
+  </div>
+</form>
+{% endif %}
+{% endblock %}
