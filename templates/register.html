@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | UniHub</title>
+  <style>
+    body { margin: 0; background: #f4f6f9; color: #1b2430; font-family: Arial, Helvetica, sans-serif; line-height: 1.55; }
+    .top { background: #12315c; border-bottom: 3px solid #b3202a; padding: 12px 16px; color: #fff; font-weight: bold; font-size: 20px; }
+    .box { max-width: 440px; margin: 28px auto; padding: 0 16px; }
+    h1 { color: #12315c; font-size: 26px; border-bottom: 3px solid #b3202a; padding-bottom: 10px; }
+    form { background: #fff; border: 1px solid #d3d9e1; padding: 20px; }
+    label { display: block; font-weight: bold; font-size: 14px; margin: 14px 0 6px; }
+    input, select { width: 100%; padding: 8px 10px; border: 1px solid #aeb7c4; font: inherit; box-sizing: border-box; }
+    button { margin-top: 18px; padding: 9px 20px; background: #1d4f91; color: #fff; border: 1px solid #1d4f91; border-radius: 2px; font: inherit; font-weight: bold; cursor: pointer; }
+    button:hover { background: #12315c; }
+    .hint { font-size: 13px; color: #4a5565; margin-top: 4px; }
+    .msg { padding: 10px 14px; border: 1px solid; margin-bottom: 14px; font-size: 14px; background: #fff; }
+    .ok { border-color: #7bbf92; background: #e3f4e8; color: #14532d; }
+    .error { border-color: #d9808a; background: #fbe6e8; color: #8f1b24; }
+  </style>
+</head>
+<body>
+  <div class="top">UniHub</div>
+  <div class="box">
+    <h1>Create an account</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="msg {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="post">
+      <label for="name">Full name</label>
+      <input id="name" type="text" name="name" required>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" minlength="6" required>
+      <div class="hint">At least 6 characters.</div>
+
+      <label for="role">I am a</label>
+      <select id="role" name="role">
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+      </select>
+
+      <label for="teacher_code">Teacher code</label>
+      <input id="teacher_code" type="text" name="teacher_code">
+      <div class="hint">Only needed if you register as a teacher.</div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</body>
+</html>
