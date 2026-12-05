@@ -1,32 +1,8 @@
-from flask import Flask, render_template, session, redirect
-
-app = Flask(__name__)
-app.secret_key = "dev-key"
-
-@app.route("/")
-def home():
-    return render_template("base.html")
-
-@app.route("/as/<role>")
-def fake_login(role):
-    session["user_id"] = 1
-    session["role"] = role
-    session["name"] = "Test " + role.title()
-    return redirect("/")
-
-@app.route("/logout")
-def logout():
-    session.clear()
-    return redirect("/")
-
-if __name__ == "__main__":
-    app.run(debug=True)
-
-    import os
+import os
 import sqlite3
 
-from flask import Flask, flash, g, redirect, render_template, request, url_for
-from werkzeug.security import generate_password_hash
+from flask import Flask, flash, g, redirect, render_template, request, session, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 DB_PATH = os.path.join(BASE_DIR, "unihub.db")
@@ -34,6 +10,16 @@ DB_PATH = os.path.join(BASE_DIR, "unihub.db")
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-secret-key")
 TEACHER_CODE = os.environ.get("TEACHER_CODE", "TEACHER2026")
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS users (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    name          TEXT NOT NULL,
+    email         TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role          TEXT NOT NULL DEFAULT 'student' CHECK (role IN ('student', 'teacher'))
+);
+"""
 
 
 def get_db():
@@ -52,10 +38,14 @@ def close_db(_exc):
 
 def init_db():
     db = sqlite3.connect(DB_PATH)
-    with open(os.path.join(BASE_DIR, "schema.sql")) as f:
-        db.executescript(f.read())
+    db.executescript(SCHEMA)
     db.commit()
     db.close()
+
+
+@app.route("/")
+def home():
+    return render_template("base.html")
 
 
 @app.route("/register", methods=["GET", "POST"])
@@ -85,8 +75,36 @@ def register():
                 flash("That email is already registered.", "error")
             else:
                 flash("Account created. You can log in now.", "ok")
-                return redirect(url_for("register"))  # change to "login" once you add a login route
+                return redirect(url_for("login"))
     return render_template("register.html")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        user = get_db().execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+        if user and check_password_hash(user["password_hash"], password):
+            session.clear()
+            session["user_id"] = user["id"]
+            session["name"] = user["name"]
+            session["role"] = user["role"]
+            
+        flash("Email or password is incorrect.", "error")
+    return render_template("login.html")
+
+@app.route("/dashboard")
+def dashboard():
+    if "user_id" not in session:
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+    return render_template("dashboard.html")
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("home"))
 
 
 init_db()

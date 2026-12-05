@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | UniHub{% endblock %}
+
+{% block content %}
+  <h1>Welcome, {{ session.get('name') }}</h1>
+
+  {% if session.get('role') == 'teacher' %}
+    <p class="meta">Teacher Dashboard</p>
+
+    <div class="card">
+      <h3>Review queue</h3>
+      <p>Check projects submitted by students and approve, reject or ask for corrections.</p>
+      <a class="btn" href="/review">Open review queue</a>
+    </div>
+
+    <div class="card">
+      <h3>Library</h3>
+      <p>Browse all approved projects.</p>
+      <a class="btn" href="/library">Open library</a>
+    </div>
+
+  {% else %}
+    <p class="meta">Student Dashboard</p>
+
+    <div class="card">
+      <h3>Submit a project</h3>
+      <p>Upload your project files for teacher review.</p>
+      <a class="btn" href="/submit">Submit project</a>
+    </div>
+
+    <div class="card">
+      <h3>My projects</h3>
+      <p>Track the status of projects you have submitted.</p>
+      <a class="btn" href="/projects">View my projects</a>
+    </div>
+
+    <div class="card">
+      <h3>Library</h3>
+      <p>Browse approved projects from other students.</p>
+      <a class="btn" href="/library">Open library</a>
+    </div>
+  {% endif %}
+{% endblock %}
