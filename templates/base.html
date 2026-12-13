@@ -1,31 +1,37 @@
-<!doctype html>
-<html lang="en">
-<head>
+          <!doctype html>
+
+
+   <html lang="en">
+
+
+            <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}UniHub{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-  <nav>
-    <a class="brand" href="/">UniHub</a>//aawesh
+              </head>
+
+              <body>
+        <nav>
+       <a class="brand" href="/">UniHub</a>//aawesh
     {% if session.get('user_id') %}
-      <a href="/library">Library</a>
+         <a href="/library">Library</a>
       {% if session.get('role') == 'teacher' %}
-        <a href="/review">Review queue</a>
+          <a href="/review">Review queue</a>
       {% else %}
-        <a href="/submit">Submit project</a>
+          <a href="/submit">Submit project</a>
         <a href="/projects">My projects</a>
       {% endif %}
-      <span class="meta">{{ session.get('name') }} ({{ session.get('role') }})</span>
-      <a href="/logout">Logout</a>
+           <span class="meta">{{ session.get('name') }} ({{ session.get('role') }})</span>
+         <a href="/logout">Logout</a>
     {% else %}
-      <a href="/login">Login</a>
-      <a href="/register">Register</a>
+          <a href="/login">Login</a>
+          <a href="/register">Register</a>
     {% endif %}
-  </nav>
+      </nav>
 
-  <main>
+
+                 <main>
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% for category, message in messages %}
         <div class="flash {{ category }}">{{ message }}</div>
@@ -37,4 +43,5 @@
 
   <footer>UniHub: University Projects Management System</footer>
 </body>
-</html>
+
+       </html>

@@ -2,35 +2,39 @@
 {% block title %}Login | UniHub{% endblock %}
 
 {% block content %}
-  <h1>Welcome back</h1>
+            <h1> Welcome back</h1>
   <p class="meta">Log in to submit, review and browse university projects.</p>
 
-  <form method="post" class="card" autocomplete="on">
+                   <form method="post" class="card" autocomplete="on">
     <label for="email">Email
-      <input id="email" type="email" name="email" value="{{ request.form.get('email', '') }}"
+          <input id="email" type="email" name="email" value="{{ request.form.get('email', '') }}"
              placeholder="you@college.edu" autocomplete="username" autofocus required>
+       </label>
+
+    <label for="password">  Password
+          <input id="password" type="password" name="password"
+               autocomplete="current-password" required>
+
     </label>
 
-    <label for="password">Password
-      <input id="password" type="password" name="password"
-             autocomplete="current-password" required>
-    </label>
-
-    <label style="font-weight: normal; display: flex; gap: 0.5rem; align-items: center;">
-      <input id="show-pw" type="checkbox" style="width: auto; margin: 0;">
+        <label style="font-weight: normal; display: flex; gap: 0.5rem; align-items: center;">
+                 <input id="show-pw" type="checkbox" style="width: auto; margin: 0;">
       Show password
     </label>
 
-    <button type="submit" style="width: 100%;">Login</button>
+            <button type="submit" style="width: 100%;">Login</button>
     <p class="meta" style="margin-top: 1rem;">
       No account yet? <a href="{{ url_for('register') }}">Register</a>
     </p>
+
   </form>
 
+
   <script>
-    const pw = document.getElementById("password");
-    document.getElementById("show-pw").addEventListener("change", function () {
-      pw.type = this.checked ? "text" : "password";
-    });
-  </script>
-{% endblock %}
+
+            const pw = document.getElementById("password");
+        document.getElementById("show-pw").addEventListener("change", function () {
+       pw.type = this.checked ? "text" : "password";
+             });
+             </script>
+             {% endblock %}

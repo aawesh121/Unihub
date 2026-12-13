@@ -1,44 +1,50 @@
-{% extends "base.html" %}
-{% block title %}Register | UniHub{% endblock %}
+        {% extends "base.html" %}
+          {% block title %}Register | UniHub{% endblock %}
 
 {% block content %}
-  <h1>Create an account</h1>
+  <h1>  Create an account</h1>
 
-  <form method="post" class="card">
-    <label for="name">Full name
-      <input id="name" type="text" name="name" value="{{ request.form.get('name', '') }}" required>
+            <form method="post" class="card">
+        <label for="name"> Full name
+          <input id="name" type="text" name="name" value="{{ request.form.get('name', '') }}" required>
     </label>
 
-    <label for="email">Email
-      <input id="email" type="email" name="email" value="{{ request.form.get('email', '') }}" required>
-    </label>
 
-    <label for="password">Password
+
+    <label for="email">  Email
+        <input id="email" type="email" name="email" value="{{ request.form.get('email', '') }}" required>
+
+               </label>
+
+        <label for="password">Password
       <input id="password" type="password" name="password" minlength="6" required>
-      <span class="meta">At least 6 characters.</span>
+           <span class="meta"> At least 6 characters.</span>
     </label>
 
-    <label for="role">I am a
+    <label for="role">  I am a
+
       <select id="role" name="role">
         <option value="student" {{ 'selected' if request.form.get('role') != 'teacher' }}>Student</option>
-        <option value="teacher" {{ 'selected' if request.form.get('role') == 'teacher' }}>Teacher</option>
+              <option value="teacher" {{ 'selected' if request.form.get('role') == 'teacher' }}>Teacher</option>
       </select>
     </label>
 
-    <label for="teacher_code" id="code-wrap">Teacher code
+               <label for="teacher_code" id="code-wrap">Teacher code
       <input id="teacher_code" type="text" name="teacher_code">
-      <span class="meta">Only needed if you register as a teacher.</span>
+                  <span class="meta">Only needed if you register as a teacher.</span>
+
     </label>
 
     <button type="submit">Register</button>
-    <p class="meta">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
-  </form>
+               <p class="meta">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+       </form>
+
 
   <script>
     const role = document.getElementById("role");
-    const wrap = document.getElementById("code-wrap");
-    function toggleCode() { wrap.style.display = role.value === "teacher" ? "block" : "none"; }
-    role.addEventListener("change", toggleCode);
-    toggleCode();
-  </script>
-{% endblock %}
+           const wrap = document.getElementById("code-wrap");
+       function toggleCode() { wrap.style.display = role.value === "teacher" ? "block" : "none"; }
+         role.addEventListener("change", toggleCode);
+       toggleCode();
+              </script>
+      {% endblock %}
