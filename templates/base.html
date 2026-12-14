@@ -8,22 +8,22 @@
 </head>
 <body>
   <nav>
-    <a class="brand" href="{{ url_for('login') }}">UniHub</a>
+<a class="brand" href="{{ url_for('home') }}">UniHub</a>
     <div class="nav-links">
-      {% if session.get('user_id') %}
-        <a href="/library">Library</a>
-        {% if session.get('role') == 'teacher' %}
-          <a href="/review">Review queue</a>
+      {% if is_logged_in %}
+        <a href="{{ url_for('library') }}">Library</a>
+        {% if is_teacher %}
+          <a href="{{ url_for('review_queue') }}">Review queue</a>
         {% else %}
-          <a href="/submit">Submit project</a>
-          <a href="/projects">My projects</a>
+          <a href="{{ url_for('submit_project') }}">Submit project</a>
+          <a href="{{ url_for('my_projects') }}">My projects</a>
         {% endif %}
-        <span class="meta">{{ session.get('name') }} ({{ session.get('role') }})</span>
-        <a href="/logout">Logout</a>
+        <span class="meta">{{ name }} ({{ role }})</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
       {% else %}
-        <a href="/dashboard">Dashboard</a>
-        <a href="/login">Login</a>
-        <a href="/register">Register</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
       {% endif %}
     </div>
   </nav>
