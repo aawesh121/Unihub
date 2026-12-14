@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% block title %}Login | UniHub{% endblock %}
 
@@ -6,20 +5,16 @@
   <h1>Welcome back</h1>
   <p class="meta">Log in to submit, review and browse university projects.</p>
 
-  <form method="post" action="{{ url_for('login') }}" class="card" autocomplete="on">
-    <label for="email">Email
+  <form method="post" action="{{ url_for('login') }}" class="card">
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email"
+           value="{{ request.form.get('email', '') }}" required>
 
-      <input id="email" type="email" name="email" value="{{ request.form.get('email', '') }}"
-             autocomplete="username" required>
-    </label>
-
-    <label for="password">Password
-      <input id="password" type="password" name="password"
-             autocomplete="current-password" required>
-    </label>
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" required>
 
     <label class="check-label" for="show-pw">
-      <input id="show-pw" type="checkbox">
+      <input id="show-pw" type="checkbox" onclick="showPassword()">
       Show password
     </label>
 
@@ -28,9 +23,15 @@
   </form>
 
   <script>
-    const pw = document.getElementById("password");
-    document.getElementById("show-pw").addEventListener("change", function () {
-      pw.type = this.checked ? "text" : "password";
-    });
+    function showPassword() {
+      var password = document.getElementById("password");
+      var checkbox = document.getElementById("show-pw");
+
+      if (checkbox.checked) {
+        password.type = "text";
+      } else {
+        password.type = "password";
+      }
+    }
   </script>
 {% endblock %}
