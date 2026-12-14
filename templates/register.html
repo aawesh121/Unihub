@@ -29,22 +29,7 @@
       </select>
     </label>
 
-               <label for="teacher_code" id="code-wrap">Teacher code
-      <input id="teacher_code" type="text" name="teacher_code">
-                  <span class="meta">Only needed if you register as a teacher.</span>
-
-    </label>
-
     <button type="submit">Register</button>
                <p class="meta">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
        </form>
-
-
-  <script>
-    const role = document.getElementById("role");
-           const wrap = document.getElementById("code-wrap");
-       function toggleCode() { wrap.style.display = role.value === "teacher" ? "block" : "none"; }
-         role.addEventListener("change", toggleCode);
-       toggleCode();
-              </script>
       {% endblock %}
