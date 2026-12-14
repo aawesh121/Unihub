@@ -1,7 +1,10 @@
 import os
 import sqlite3
 
-from flask import Flask, flash, g, redirect, render_template, request, session, url_for
+from flask import (
+    Flask, abort, flash, g, redirect, render_template,
+    request, session, url_for
+)
 from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -42,9 +45,20 @@ def init_db():
     db.close()
 
 
+@app.context_processor
+def add_user_details():
+    # These values can be used in every template.
+    role = session.get("role", "")
+    return {
+        "name": session.get("name", "Guest"),
+        "role": role,
+        "is_logged_in": "user_id" in session,
+        "is_teacher": role == "teacher"
+    }
+
+
 @app.route("/")
 def home():
-    # Temporary demo bypass: open the dashboard directly.
     return redirect(url_for("dashboard"))
 
 
@@ -73,6 +87,7 @@ def register():
             else:
                 flash("Account created. You can log in now.", "ok")
                 return redirect(url_for("login"))
+
     return render_template("register.html")
 
 
@@ -103,8 +118,53 @@ def login():
 
 @app.route("/dashboard")
 def dashboard():
-    # Temporary demo bypass: allow direct dashboard access without logging in.
-    return render_template("dashboard.html")
+    is_teacher = session.get("role") == "teacher"
+
+    if is_teacher:
+        cards = [
+            {
+                "title": "Review queue",
+                "description": "Check projects submitted by students and approve, reject or ask for corrections.",
+                "endpoint": "review_queue",
+                "button_text": "Open review queue"
+            },
+            {
+                "title": "Library",
+                "description": "Browse all approved projects.",
+                "endpoint": "library",
+                "button_text": "Open library"
+            }
+        ]
+        dashboard_title = "Teacher Dashboard"
+    else:
+        cards = [
+            {
+                "title": "Submit a project",
+                "description": "Upload your project files for teacher review.",
+                "endpoint": "submit_project",
+                "button_text": "Submit project"
+            },
+            {
+                "title": "My projects",
+                "description": "Track the status of projects you have submitted.",
+                "endpoint": "my_projects",
+                "button_text": "View my projects"
+            },
+            {
+                "title": "Library",
+                "description": "Browse approved projects from other students.",
+                "endpoint": "library",
+                "button_text": "Open library"
+            }
+        ]
+        dashboard_title = "Student Dashboard"
+
+    return render_template(
+        "dashboard.html",
+        cards=cards,
+        dashboard_title=dashboard_title,
+        is_teacher=is_teacher
+    )
 
 
 @app.route("/logout")
@@ -112,6 +172,28 @@ def logout():
     session.clear()
     flash("You have been logged out.", "ok")
     return redirect(url_for("login"))
+
+
+# These pages are not built yet. The routes keep their links working
+# with url_for() and return the same not-found result for now.
+@app.route("/review")
+def review_queue():
+    abort(404)
+
+
+@app.route("/library")
+def library():
+    abort(404)
+
+
+@app.route("/submit")
+def submit_project():
+    abort(404)
+
+
+@app.route("/projects")
+def my_projects():
+    abort(404)
 
 
 init_db()
