@@ -3,13 +3,41 @@
 
 {% block content %}
   <h1>Welcome, {{ name }}</h1>
-  <p class="meta">{{ dashboard_title }}</p>
 
-  {% for card in cards %}
+  {% if is_teacher %}
+    <p class="meta">Teacher Dashboard</p>
+
     <div class="card">
-      <h3>{{ card.title }}</h3>
-      <p>{{ card.description }}</p>
-      <a class="btn" href="{{ url_for(card.endpoint) }}">{{ card.button_text }}</a>
+      <h3>Review queue</h3>
+      <p>Check projects submitted by students and approve, reject or ask for corrections.</p>
+      <a class="btn" href="{{ url_for('review_queue') }}">Open review queue</a>
     </div>
-  {% endfor %}
+
+    <div class="card">
+      <h3>Library</h3>
+      <p>Browse all approved projects.</p>
+      <a class="btn" href="{{ url_for('library') }}">Open library</a>
+    </div>
+
+  {% else %}
+    <p class="meta">Student Dashboard</p>
+
+    <div class="card">
+      <h3>Submit a project</h3>
+      <p>Upload your project files for teacher review.</p>
+      <a class="btn" href="{{ url_for('submit_project') }}">Submit project</a>
+    </div>
+
+    <div class="card">
+      <h3>My projects</h3>
+      <p>Track the status of projects you have submitted.</p>
+      <a class="btn" href="{{ url_for('my_projects') }}">View my projects</a>
+    </div>
+
+    <div class="card">
+      <h3>Library</h3>
+      <p>Browse approved projects from other students.</p>
+      <a class="btn" href="{{ url_for('library') }}">Open library</a>
+    </div>
+  {% endif %}
 {% endblock %}
