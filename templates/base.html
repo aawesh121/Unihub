@@ -21,7 +21,6 @@
         <span class="meta">{{ name }} ({{ role }})</span>
         <a href="{{ url_for('logout') }}">Logout</a>
       {% else %}
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
         <a href="{{ url_for('login') }}">Login</a>
         <a href="{{ url_for('register') }}">Register</a>
       {% endif %}
