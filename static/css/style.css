@@ -199,3 +199,12 @@ th {
     margin-top: 24px;
   }
 }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
