@@ -9,7 +9,6 @@ DB_PATH = os.path.join(BASE_DIR, "unihub.db")
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-secret-key")
-TEACHER_CODE = os.environ.get("TEACHER_CODE", "TEACHER2026")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -57,14 +56,11 @@ def register():
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         role = request.form.get("role", "student")
-        code = request.form.get("teacher_code", "").strip()
 
         if not name or not email or len(password) < 6:
             flash("Fill in all fields. Password needs at least 6 characters.", "error")
         elif role not in ("student", "teacher"):
             flash("Choose a valid role.", "error")
-        elif role == "teacher" and code != TEACHER_CODE:
-            flash("Wrong teacher code.", "error")
         else:
             db = get_db()
             try:
