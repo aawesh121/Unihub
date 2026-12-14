@@ -104,9 +104,7 @@ def login():
 
 @app.route("/dashboard")
 def dashboard():
-    if "user_id" not in session:
-        flash("Please log in first.", "error")
-        return redirect(url_for("login"))
+    # Temporary demo bypass: allow direct dashboard access without logging in.
     return render_template("dashboard.html")
 
 
