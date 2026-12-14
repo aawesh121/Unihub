@@ -20,6 +20,7 @@
       <span class="meta">{{ session.get('name') }} ({{ session.get('role') }})</span>
       <a href="/logout">Logout</a>
     {% else %}
+      <a href="/dashboard">Dashboard</a>
       <a href="/login">Login</a>
       <a href="/register">Register</a>
     {% endif %}
