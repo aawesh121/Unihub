@@ -1,13 +1,14 @@
+/* Simple styling for a student project */
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f4f6f4;
-  color: #26332f;
+  background: #f5f6f8;
+  color: #222222;
   line-height: 1.5;
 }
 
 a {
-  color: #286b58;
+  color: #24527a;
   text-decoration: none;
 }
 
@@ -16,9 +17,9 @@ a:hover {
 }
 
 nav {
-  background: white;
-  border-bottom: 1px solid #dddddd;
-  padding: 15px 30px;
+  background: #e8edf3;
+  border-bottom: 1px solid #c9d1da;
+  padding: 14px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -26,7 +27,7 @@ nav {
 }
 
 nav .brand {
-  color: #286b58;
+  color: #1f4263;
   font-size: 22px;
   font-weight: bold;
 }
@@ -34,24 +35,24 @@ nav .brand {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 nav a {
-  color: #26332f;
+  color: #24384b;
 }
 
 main {
   max-width: 900px;
-  margin: 35px auto;
+  margin: 30px auto;
   padding: 0 20px;
   min-height: 65vh;
 }
 
 h1 {
-  font-size: 30px;
-  margin-bottom: 5px;
+  font-size: 28px;
+  margin-bottom: 8px;
 }
 
 h2, h3 {
@@ -59,16 +60,16 @@ h2, h3 {
 }
 
 .card {
-  background: white;
-  border: 1px solid #dddddd;
-  padding: 22px;
-  margin: 20px 0;
+  background: #ffffff;
+  border: 1px solid #cfd5dc;
+  padding: 20px;
+  margin: 18px 0;
   max-width: 460px;
 }
 
 label {
   display: block;
-  margin-bottom: 15px;
+  margin-bottom: 14px;
   font-weight: bold;
 }
 
@@ -77,15 +78,15 @@ input, select, textarea {
   width: 100%;
   box-sizing: border-box;
   margin-top: 6px;
-  padding: 10px;
-  border: 1px solid #bbbbbb;
-  border-radius: 4px;
+  padding: 9px;
+  border: 1px solid #aeb8c2;
+  border-radius: 3px;
   font: inherit;
-  background: white;
+  background: #ffffff;
 }
 
 input:focus, select:focus, textarea:focus {
-  outline: 2px solid #8bb9a8;
+  outline: 2px solid #9bb6d0;
 }
 
 input[type="checkbox"] {
@@ -102,95 +103,99 @@ input[type="checkbox"] {
 
 button, .btn {
   display: inline-block;
-  background: #286b58;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 10px 18px;
+  background: #285b86;
+  color: #ffffff;
+  border: 1px solid #214b70;
+  border-radius: 3px;
+  padding: 9px 15px;
   font-size: 15px;
   cursor: pointer;
 }
 
 button:hover, .btn:hover {
-  background: #1e5143;
+  background: #214b70;
   text-decoration: none;
 }
 
 .meta {
-  color: #68756f;
+  color: #626b74;
   font-size: 14px;
 }
 
 .flash {
-  background: #e4eee8;
-  color: #245642;
+  background: #e7f0e8;
+  color: #285b36;
   padding: 10px 14px;
   margin-bottom: 15px;
-  border: 1px solid #c7d9ce;
+  border: 1px solid #c4d8c8;
 }
 
 .flash.error {
-  background: #f8e6e6;
-  color: #9b3030;
-  border-color: #e8caca;
+  background: #f8e8e8;
+  color: #913535;
+  border-color: #e2caca;
 }
 
 footer {
   text-align: center;
-  padding: 20px;
-  color: #68756f;
+  padding: 18px;
+  color: #626b74;
   font-size: 14px;
-  border-top: 1px solid #dddddd;
-  background: white;
+  border-top: 1px solid #cfd5dc;
+  background: #ffffff;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  background: white;
+  background: #ffffff;
 }
 
 th, td {
   padding: 10px;
-  border-bottom: 1px solid #dddddd;
+  border-bottom: 1px solid #d8dde3;
   text-align: left;
+}
+
+th {
+  background: #edf1f5;
 }
 
 .badge {
   display: inline-block;
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: 3px;
   background: #eeeeee;
   font-size: 13px;
 }
 
 .badge.approved {
-  background: #dcefe2;
+  background: #e0eee3;
   color: #286b45;
 }
 
 .badge.rejected {
-  background: #f5dddd;
-  color: #a33333;
+  background: #f5e1e1;
+  color: #963b3b;
 }
 
 .badge.pending {
-  background: #f8efcf;
-  color: #80631b;
+  background: #f5efd9;
+  color: #79611f;
 }
 
 @media (max-width: 600px) {
   nav {
     display: block;
-    padding: 15px 20px;
+    padding: 14px 18px;
   }
 
   .nav-links {
-    margin-top: 12px;
+    margin-top: 10px;
     gap: 12px;
   }
 
   main {
-    margin-top: 25px;
+    margin-top: 24px;
   }
 }
