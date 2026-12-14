@@ -45,7 +45,9 @@ def init_db():
 
 @app.route("/")
 def home():
-      return render_template("base.html")
+    if "user_id" in session:
+        return redirect(url_for("dashboard"))
+    return redirect(url_for("login"))
 
 
 @app.route("/register", methods=["GET", "POST"])
@@ -81,18 +83,28 @@ def register():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    if "user_id" in session:
+        return redirect(url_for("dashboard"))
+
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
-        user = get_db().execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+        user = get_db().execute(
+            "SELECT * FROM users WHERE email = ?", (email,)
+        ).fetchone()
+
         if user and check_password_hash(user["password_hash"], password):
             session.clear()
             session["user_id"] = user["id"]
             session["name"] = user["name"]
             session["role"] = user["role"]
-            
+            flash("Welcome back!", "ok")
+            return redirect(url_for("dashboard"))
+
         flash("Email or password is incorrect.", "error")
+
     return render_template("login.html")
+
 
 @app.route("/dashboard")
 def dashboard():
@@ -101,10 +113,12 @@ def dashboard():
         return redirect(url_for("login"))
     return render_template("dashboard.html")
 
+
 @app.route("/logout")
 def logout():
     session.clear()
-    return redirect(url_for("home"))
+    flash("You have been logged out.", "ok")
+    return redirect(url_for("login"))
 
 
 init_db()
