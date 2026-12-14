@@ -21,8 +21,8 @@
 
     <label for="role">I am a
       <select id="role" name="role">
-        <option value="student" {{ 'selected' if request.form.get('role') != 'teacher' }}>Student</option>
-        <option value="teacher" {{ 'selected' if request.form.get('role') == 'teacher' }}>Teacher</option>
+        <option value="student" {% if request.form.get('role') != 'teacher' %}selected{% endif %}>Student</option>
+        <option value="teacher" {% if request.form.get('role') == 'teacher' %}selected{% endif %}>Teacher</option>
       </select>
     </label>
 
