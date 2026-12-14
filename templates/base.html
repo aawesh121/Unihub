@@ -8,7 +8,7 @@
 </head>
 <body>
   <nav>
-    <a class="brand" href="/">UniHub</a>
+    <a class="brand" href="{{ url_for('login') }}">UniHub</a>
     <div class="nav-links">
       {% if session.get('user_id') %}
         <a href="/library">Library</a>

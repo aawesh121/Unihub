@@ -7,8 +7,9 @@
 
   <form method="post" class="card" autocomplete="on">
     <label for="email">Email
+
       <input id="email" type="email" name="email" value="{{ request.form.get('email', '') }}"
-             placeholder="you@college.edu" autocomplete="username" required>
+             autocomplete="username" required>
     </label>
 
     <label for="password">Password
