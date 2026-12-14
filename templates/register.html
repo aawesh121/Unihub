@@ -5,7 +5,7 @@
   <h1>Create an account</h1>
   <p class="meta">Join UniHub to share and explore university projects.</p>
 
-  <form method="post" class="card">
+  <form method="post" action="{{ url_for('register') }}" class="card">
     <label for="name">Full name
       <input id="name" type="text" name="name" value="{{ request.form.get('name', '') }}" required>
     </label>
